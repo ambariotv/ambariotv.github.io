@@ -16,7 +16,7 @@
  */
 window.AMB_DATA = {
   "updated": "2026-11-28",
-  "rev": 115,
+  "rev": 116,
   "sources": {
     "wp-metro": {
       "t": "Metrô (band) — Wikipédia em inglês",
@@ -2005,7 +2005,6 @@ window.AMB_DATA = {
       "song": "alice-nao-me-escreva-aquela-carta-de-amor",
       "title": "Alice (Não Me Escreva Aquela Carta De Amor)",
       "kind": "tv",
-      "live": true,
       "date": "1984",
       "status": "no-acervo",
       "capa": "media/capas/kid-abelha-alice-nao-me-escreva-aquela-carta-de-amor-tv-1984.jpg?v=mx0dag8a",
@@ -2021,11 +2020,20 @@ window.AMB_DATA = {
           "short": "LP",
           "label": "Coletânea Cassino Do Chacrinha Especial (Som Livre, 1985)",
           "kind": "lp",
+          "by": "Luiz Alberto Gomes (bugrim)",
           "note": "faixa B2",
           "embedded": true
+        },
+        {
+          "id": "original",
+          "short": "GRAVAÇÃO",
+          "label": "Som original da gravação",
+          "kind": "vhs",
+          "url": "https://archive.org/download/ambario-kid-abelha-alice-nao-escreva-aquela-carta-de-amor-1984/kid-abelha-alice-nao-escreva-aquela-carta-de-amor-1984-fita.m4a"
         }
       ],
-      "credits": { "tape": "Nacionais Anos 80, RorschachFR" },
+      "music": { "status": "streaming", "qobuz": "https://open.qobuz.com/track/2622795" },
+      "credits": { "tape": "Nacionais Anos 80, RorschachFR", "sync": "Miguel Lins" },
       "source": {
         "medium": "VHS",
         "aired": "1984",
