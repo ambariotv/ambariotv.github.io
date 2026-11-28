@@ -16,7 +16,7 @@
  */
 window.AMB_DATA = {
   "updated": "2026-11-28",
-  "rev": 116,
+  "rev": 117,
   "sources": {
     "wp-metro": {
       "t": "Metrô (band) — Wikipédia em inglês",
@@ -2033,7 +2033,7 @@ window.AMB_DATA = {
         }
       ],
       "music": { "status": "streaming", "qobuz": "https://open.qobuz.com/track/2622795" },
-      "credits": { "tape": "Nacionais Anos 80, RorschachFR", "sync": "Miguel Lins" },
+      "credits": { "tape": "Nacionais Anos 80 + RorschachFR", "sync": "Miguel Lins" },
       "source": {
         "medium": "VHS",
         "aired": "1984",
