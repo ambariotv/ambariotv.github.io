@@ -160,7 +160,92 @@
     this.render();
     this.bind();
     if (this.v.hasFile) this.preparar(); else this.semSinal();
+    if (this.v.hasFile) this.moldura();
     this.glitch();
+  }
+
+  /* ---------- moldura automática ----------
+     Descobre a parte do quadro que tem imagem (sem as faixas pretas que vieram
+     gravadas no arquivo, ex.: 4:3 dentro de 16:9) e deixa a tela da TV com essa
+     proporção, cortando as faixas. Usa um vídeo de teste à parte (com CORS) para
+     ler alguns quadros; se o servidor não deixar, usa ao menos a proporção do arquivo.
+     O resultado fica guardado no navegador para a próxima visita. */
+  const AR_CHAVE = 'amb.moldura.v2.';
+  Player.prototype.aplicarMoldura = function (m) {
+    if (!m || !this.picture || this.v.fit === 'fill') return;
+    const ar = m.ar.toFixed(4);
+    this.picture.style.aspectRatio = ar;
+    this.video.style.setProperty('--ar', ar);
+    this.video.classList.toggle('vr-fit-cover', !!m.corta || this.v.fit === 'cover');
+    this.video.style.objectPosition = m.corta ? (m.px * 100).toFixed(1) + '% ' + (m.py * 100).toFixed(1) + '%' : '';
+  };
+  Player.prototype.moldura = function () {
+    const v = this.v;
+    if (v.fit === 'fill') return;
+    let guardada = null;
+    try { guardada = JSON.parse(localStorage.getItem(AR_CHAVE + v.id) || 'null'); } catch (e) {}
+    if (guardada) { this.aplicarMoldura(guardada); return; }
+    // enquanto não mede: usa a proporção do próprio arquivo
+    this.on(this.video, 'loadedmetadata', () => {
+      const w = this.video.videoWidth, h = this.video.videoHeight;
+      if (w && h && !this._moldurou && !v.fit) this.aplicarMoldura({ ar: encaixa(w / h) });
+    });
+    const url = v.file.mobile || v.file.video;
+    if (!url || !window.HTMLCanvasElement) return;
+    const t = document.createElement('video');
+    t.crossOrigin = 'anonymous'; t.muted = true; t.preload = 'auto'; t.playsInline = true;
+    const cv = document.createElement('canvas');
+    const W = 160, H = 120;
+    cv.width = W; cv.height = H;
+    let ctx; try { ctx = cv.getContext('2d', { willReadFrequently: true }); } catch (e) { ctx = cv.getContext('2d'); }
+    const colMax = new Float32Array(W), linMax = new Float32Array(H);
+    const pontos = [0.18, 0.37, 0.56, 0.75];
+    let k = 0;
+    const acabar = () => { try { t.removeAttribute('src'); t.load(); } catch (e) {} };
+    const medir = () => {
+      try {
+        ctx.drawImage(t, 0, 0, W, H);
+        const d = ctx.getImageData(0, 0, W, H).data;
+        const col = new Float32Array(W), lin = new Float32Array(H);
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+          const i = (y * W + x) * 4; const l = d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11;
+          col[x] += l / H; lin[y] += l / W;
+        }
+        for (let x = 0; x < W; x++) colMax[x] = Math.max(colMax[x], col[x]);
+        for (let y = 0; y < H; y++) linMax[y] = Math.max(linMax[y], lin[y]);
+      } catch (e) { acabar(); return; }   // sem CORS: fica com a proporção do arquivo
+      k++;
+      if (k < pontos.length) { t.currentTime = t.duration * pontos[k]; return; }
+      const arArq = t.videoWidth / t.videoHeight;
+      acabar();
+      if (!isFinite(arArq) || !arArq) return;
+      const LIM = 22;
+      const borda = (arr) => { let a = 0, b = arr.length - 1; while (a < b && arr[a] < LIM) a++; while (b > a && arr[b] < LIM) b--; return [a, b + 1]; };
+      const [x0, x1] = borda(colMax), [y0, y1] = borda(linMax);
+      const fw = (x1 - x0) / W, fh = (y1 - y0) / H;
+      if (fw < 0.3 || fh < 0.3) return;   // quadro escuro demais para medir
+      const ar = encaixa(arArq * fw / fh);
+      const corta = Math.abs(ar - arArq) / arArq > 0.04;
+      // centro da imagem dentro do arquivo → posição do corte
+      const sobraX = 1 - fw, sobraY = 1 - fh;
+      const m = { ar, corta,
+        px: sobraX > 0.02 ? Math.min(1, Math.max(0, (x0 / W) / sobraX)) : 0.5,
+        py: sobraY > 0.02 ? Math.min(1, Math.max(0, (y0 / H) / sobraY)) : 0.5 };
+      this._moldurou = true;
+      this.aplicarMoldura(m);
+      try { localStorage.setItem(AR_CHAVE + v.id, JSON.stringify(m)); } catch (e) {}
+    };
+    t.addEventListener('loadedmetadata', () => { if (t.duration) t.currentTime = t.duration * pontos[0]; else acabar(); });
+    t.addEventListener('seeked', medir);
+    t.addEventListener('error', acabar);
+    this._off.push(acabar);
+    t.src = url;
+  };
+  // arredonda para 4:3 ou 16:9 quando estiver perto (fitas de TV têm bordas tortas)
+  function encaixa(r) {
+    if (Math.abs(r - 4 / 3) / (4 / 3) < 0.07) return 4 / 3;
+    if (Math.abs(r - 16 / 9) / (16 / 9) < 0.06) return 16 / 9;
+    return r;
   }
  
   Player.prototype.$ = function (sel) { return this.root.querySelector(sel); };
