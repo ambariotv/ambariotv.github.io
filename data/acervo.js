@@ -16,7 +16,7 @@
  */
 window.AMB_DATA = {
   "updated": "2026-11-28",
-  "rev": 121,
+  "rev": 122,
   "sources": {
     "wp-metro": {
       "t": "Metrô (band) — Wikipédia em inglês",
@@ -1248,7 +1248,8 @@ window.AMB_DATA = {
       "fit": "cover",
       "duration": 217,
       "file": {
-        "video": "https://archive.org/details/ambario-metro-johnny-love-1986",
+        "video": "https://archive.org/download/ambario-metro-johnny-love-1986/metro-jhonny-love-1986.mp4",
+        "mobile": "https://archive.org/download/ambario-metro-johnny-love-1986/metro-jhonny-love-1986_celular.mp4",
         "ia": "ambario-metro-johnny-love-1986"
       },
       "audio": [
@@ -1267,7 +1268,7 @@ window.AMB_DATA = {
           "short": "GRAVAÇÃO",
           "label": "Som original da gravação",
           "kind": "tv",
-          "url": "https://archive.org/download/ambario-metro-johnny-love-1986/metro-johnny-love-1986-fita.m4a"
+          "url": "https://archive.org/download/ambario-metro-johnny-love-1986/metro-jhonny-love-1986-fita.m4a"
         }
       ],
       "credits": { "sync": "Miguel Lins", "tape": "MDTV" },
