@@ -16,7 +16,7 @@
  */
 window.AMB_DATA = {
   "updated": "2026-11-28",
-  "rev": 120,
+  "rev": 121,
   "sources": {
     "wp-metro": {
       "t": "Metrô (band) — Wikipédia em inglês",
@@ -1248,7 +1248,7 @@ window.AMB_DATA = {
       "fit": "cover",
       "duration": 217,
       "file": {
-        "video": "https://archive.org/download/ambario-metro-johnny-love-1986/metro-johnny-love-1986.mp4",
+        "video": "https://archive.org/details/ambario-metro-johnny-love-1986",
         "ia": "ambario-metro-johnny-love-1986"
       },
       "audio": [
