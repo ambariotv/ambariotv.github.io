@@ -1245,7 +1245,7 @@ window.AMB_DATA = {
       "program": "Rock Estrela",
       "status": "no-acervo",
       "capa": "media/capas/metro-johnny-love-rock-estrela-1986.jpg?v=mwk5878z",
-      "aspect": "16:9",
+      "fit": "cover",
       "duration": 217,
       "file": {
         "video": "https://archive.org/download/ambario-metro-johnny-love-1986/metro-johnny-love-1986.mp4",
