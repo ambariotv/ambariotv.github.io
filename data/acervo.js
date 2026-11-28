@@ -16,7 +16,7 @@
  */
 window.AMB_DATA = {
   "updated": "2026-11-28",
-  "rev": 117,
+  "rev": 118,
   "sources": {
     "wp-metro": {
       "t": "Metrô (band) — Wikipédia em inglês",
@@ -1245,6 +1245,7 @@ window.AMB_DATA = {
       "program": "Rock Estrela",
       "status": "no-acervo",
       "capa": "media/capas/metro-johnny-love-rock-estrela-1986.jpg?v=mwk5878z",
+      "fit": "cover",
       "aspect": "16:9",
       "duration": 217,
       "file": {
