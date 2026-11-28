@@ -16,7 +16,7 @@
  */
 window.AMB_DATA = {
   "updated": "2026-11-28",
-  "rev": 119,
+  "rev": 120,
   "sources": {
     "wp-metro": {
       "t": "Metrô (band) — Wikipédia em inglês",
@@ -1378,7 +1378,7 @@ window.AMB_DATA = {
       "program": "Rock Estrela",
       "status": "no-acervo",
       "capa": "media/capas/metro-stabilo-rock-estrela-1986.jpg?v=mwk57jo8",
-      "aspect": "16:9",
+      "fit": "cover",
       "duration": 54,
       "file": {
         "video": "https://archive.org/download/ambario-metro-stabilo-1986/metro-stabilo-1986.mp4",
