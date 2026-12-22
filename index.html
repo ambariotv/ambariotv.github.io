@@ -1,82 +1,110 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <script>/* tema escuro escolhido antes: aplica já, sem piscar o claro */ try { if (JSON.parse(localStorage.getItem('amb.tema') || 'null') === 'escuro') document.documentElement.setAttribute('data-tema', 'escuro'); } catch (e) {}</script>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://archive.org">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ambário — acervo de videoclipes</title>
-  <meta name="description" content="Acervo público de videoclipes e apresentações musicais, brasileiros e gringos, com o áudio dos discos sincronizado, os créditos de quem guardou cada fita e a discografia comparada à videografia de cada artista.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Ambário</title>
   <meta name="theme-color" content="#2f77d0">
-  <meta property="og:title" content="Ambário — acervo de videoclipes">
-  <meta property="og:site_name" content="Ambário">
-  <meta property="og:description" content="Videoclipes e apresentações gravados da TV, preservados com crédito a quem guardou cada fita.">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='13' width='60' height='42' rx='9' fill='%23c9d6e6' stroke='%237b8ea8' stroke-width='2'/%3E%3Crect x='7' y='18' width='40' height='32' rx='7' fill='%231f7fe0'/%3E%3Ccircle cx='54.5' cy='26' r='3.4' fill='%23e04848'/%3E%3C/svg%3E">
+  <style>
+    :root { color-scheme: light dark; --fundo: linear-gradient(#e6f1ff, #fff 60%); --caixa: #fff; --texto: #333; --borda: #b8cde9; --azul: #1b3f73; --erro: #b3261e; }
+    @media (prefers-color-scheme: dark) { :root { --fundo: linear-gradient(#16263c, #0e1520 60%); --caixa: #18222f; --texto: #dbe3ec; --borda: #34495f; --azul: #9cc6ff; --erro: #ff9a90; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; font: 15px/1.5 Arial, Helvetica, sans-serif; color: var(--texto); background: var(--fundo) no-repeat; }
+    main { width: min(340px, 100%); text-align: center; }
+    svg { width: 84px; }
+    h1 { margin: 8px 0 18px; font-size: 26px; color: #e8901a; }
+    form { background: var(--caixa); border: 1px solid var(--borda); border-radius: 8px; padding: 18px; text-align: left; }
+    label { display: block; font-weight: bold; color: var(--azul); }
+    input[type=password] { width: 100%; margin: 6px 0 12px; padding: 10px; font-size: 16px; border: 1px solid var(--borda); border-radius: 5px; background: transparent; color: inherit; }
+    .lembrar { font-weight: normal; color: inherit; font-size: 14px; }
+    button { width: 100%; margin-top: 14px; padding: 11px; font: bold 15px Arial, sans-serif; color: #fff; background: linear-gradient(#5fa3ee, #2f77d0); border: 1px solid #245ea8; border-radius: 5px; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    :focus-visible { outline: 3px solid #f0a000; outline-offset: 1px; }
+    #msg { min-height: 1.5em; margin: 10px 0 0; color: var(--erro); }
+  </style>
 </head>
 <body>
-  <a class="pular" href="#main" data-en="Skip to content">Pular para o conteúdo</a>
-  <header class="topo">
-    <div class="topo-in">
-      <a class="logo" href="#inicio" aria-label="Início" data-en-al="Home">
-        <svg class="logo-tv" viewBox="0 0 64 56" aria-hidden="true">
-          <defs>
-            <linearGradient id="lg-corpo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fd"/><stop offset=".5" stop-color="#c9d6e6"/><stop offset=".5" stop-color="#b3c4d9"/><stop offset="1" stop-color="#dfe8f3"/></linearGradient>
-            <linearGradient id="lg-tela" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd0ff"/><stop offset=".55" stop-color="#1f7fe0"/><stop offset="1" stop-color="#0b3f8f"/></linearGradient>
-            <linearGradient id="lg-brilho" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-          </defs>
-          <path d="M22 9 L14 1 M42 9 L50 1" stroke="#6b7c93" stroke-width="2.4" stroke-linecap="round"/>
-          <circle cx="14" cy="1.6" r="1.8" fill="#6b7c93"/><circle cx="50" cy="1.6" r="1.8" fill="#6b7c93"/>
-          <rect x="2" y="9" width="60" height="42" rx="9" fill="url(#lg-corpo)" stroke="#7b8ea8" stroke-width="1.4"/>
-          <rect x="7" y="14" width="40" height="32" rx="7" fill="url(#lg-tela)" stroke="#264f86" stroke-width="1.2"/>
-          <path d="M9 17 Q27 13 45 17 L45 25 Q27 21 9 27 Z" fill="url(#lg-brilho)"/>
-          <circle cx="54.5" cy="21" r="3.2" fill="#e04848" stroke="#8a2020" stroke-width=".8"/>
-          <circle cx="54.5" cy="31" r="3.2" fill="#8fa3bd" stroke="#55677f" stroke-width=".8"/>
-          <rect x="51.5" y="38" width="6" height="2" rx="1" fill="#55677f"/><rect x="51.5" y="42" width="6" height="2" rx="1" fill="#55677f"/>
-          <rect x="14" y="51" width="8" height="4" rx="1.5" fill="#7b8ea8"/><rect x="42" y="51" width="8" height="4" rx="1.5" fill="#7b8ea8"/>
-        </svg>
-        <span class="logo-txt"><span class="logo-nome"><em>Ambário</em></span><span class="logo-sub">Acervo de videoclipes</span></span>
-      </a>
-      <nav class="topo-links" aria-label="Links">
-        <a href="#sobre" data-en="About">Sobre</a><span>|</span><a href="#colaborar" data-en="Contribute">Como colaborar</a><span>|</span><a href="#politica" data-en="Policy">Política</a>
-        <span class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" title="Português">PT</button><button type="button" data-lang="en" title="English">EN</button></span>
-        <button type="button" class="tema-bt" data-tema-bt title="Tema escuro" data-en-al="Dark theme" aria-label="Tema escuro">☾</button>
-      </nav>
-    </div>
-    <nav class="abas-topo" aria-label="Seções" data-en-al="Sections">
-      <a href="#inicio" data-tab="inicio" data-en="Home">Início</a>
-      <a href="#videos" data-tab="videos" data-en="Videos">Vídeos</a>
-      <a href="#artistas" data-tab="artistas" data-en="Artists">Artistas</a>
-      <a href="#acervos" data-tab="acervos" data-en="Collections">Acervos</a>
-      <a href="#procura-se" data-tab="procura-se" data-en="Wanted">Procura-se</a>
-    </nav>
-    <div class="barra-busca">
-      <form class="busca" role="search" id="form-busca">
-        <input type="search" name="q" id="q" placeholder="Artista, música, programa, ano…" aria-label="Buscar no acervo" data-en-ph="Artist, song, TV show, year…" data-en-al="Search the archive" autocomplete="off">
-        <button type="submit" class="btn" data-en="Search">Buscar</button>
-      </form>
-      <a class="btn btn-y btn-colab" href="#colaborar" data-en="Contribute">Colaborar</a>
-    </div>
-  </header>
-
-  <main id="main" class="conteudo" tabindex="-1">
-    <noscript><p class="vazio">O acervo precisa de JavaScript ligado para funcionar. / This archive needs JavaScript to work.</p></noscript>
+  <main>
+    <svg viewBox="0 0 64 56" aria-hidden="true"><path d="M22 9 14 1M42 9l8-8" stroke="#6b7c93" stroke-width="2.4" stroke-linecap="round"/><rect x="2" y="9" width="60" height="42" rx="9" fill="#c9d6e6" stroke="#7b8ea8" stroke-width="1.4"/><rect x="7" y="14" width="40" height="32" rx="7" fill="#1f7fe0"/><circle cx="54.5" cy="21" r="3.2" fill="#e04848"/><circle cx="54.5" cy="31" r="3.2" fill="#8fa3bd"/><rect x="20" y="28" width="14" height="11" rx="2" fill="#fff"/><path d="M23 28v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2"/></svg>
+    <h1>Ambário</h1>
+    <form id="f">
+      <label for="senha" id="r-senha">Senha</label>
+      <input type="password" id="senha" autocomplete="current-password" required autofocus>
+      <label class="lembrar"><input type="checkbox" id="lembrar" checked> <span id="r-lembrar">Lembrar neste navegador</span></label>
+      <button id="b">Entrar</button>
+      <p id="msg" role="alert"></p>
+    </form>
+    <noscript>Ligue o JavaScript para entrar. / Turn on JavaScript to enter.</noscript>
   </main>
+<script>
+'use strict';
+(async () => {
+  const pt = /^pt/i.test(navigator.language || 'pt'), T = (a, b) => (pt ? a : b), $ = (i) => document.getElementById(i);
+  if (!pt) {
+    document.documentElement.lang = 'en';
+    $('r-senha').textContent = 'Password'; $('r-lembrar').textContent = 'Remember in this browser'; $('b').textContent = 'Enter';
+  }
+  const dizer = (t) => { $('msg').textContent = t; };
+  if (!window.isSecureContext || !navigator.serviceWorker || !window.indexedDB) {
+    $('b').disabled = true;
+    dizer(T('Este navegador não consegue abrir o site trancado (janela privada ou navegador antigo). Tente numa janela normal.', 'This browser cannot open the locked site (private window or old browser). Try a normal window.'));
+    return;
+  }
+  const banco = () => new Promise((ok, falha) => {
+    const p = indexedDB.open('ambario-cofre', 1);
+    p.onupgradeneeded = () => p.result.createObjectStore('chaves');
+    p.onsuccess = () => ok(p.result); p.onerror = () => falha(p.error);
+  });
+  const gaveta = async (modo, fazer) => {
+    const b = await banco();
+    return new Promise((ok, falha) => { const t = b.transaction('chaves', modo), p = fazer(t.objectStore('chaves')); t.oncomplete = () => { b.close(); ok(p.result); }; t.onerror = () => falha(t.error); });
+  };
+  // o sw.js é quem abre os arquivos: liga e recarrega o mesmo endereço (o #v-... continua)
+  const entrar = async () => {
+    await navigator.serviceWorker.register('/sw.js');
+    await navigator.serviceWorker.ready;
+    location.reload();
+  };
+  const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
 
-  <footer class="rodape">
-    <nav><a href="#sobre" data-en="About">Sobre</a> · <a href="#colaborar" data-en="Contribute">Como colaborar</a> · <a href="#politica" data-en="Policy and takedown requests">Política e pedidos de remoção</a> · <a href="#procura-se" data-en="Wanted">Procura-se</a></nav>
-    <p data-en="Non-profit archive. Files are preserved at the Internet Archive.">Acervo sem fins lucrativos. Os arquivos são preservados no Internet Archive.</p>
-    <p class="mini" id="modo"></p>
-  </footer>
+  const tentativas = Number(sessionStorage.getItem('amb.entrar') || 0);
+  try {
+    const c = await gaveta('readonly', (g) => g.get('atual'));
+    if (c && !(c.ate && Date.now() > c.ate) && tentativas < 2) {       // já entrou antes; o Ctrl+F5 passa por cima do sw.js
+      sessionStorage.setItem('amb.entrar', tentativas + 1);
+      return await entrar();
+    }
+  } catch (e) { /* pede a senha */ }
+  sessionStorage.removeItem('amb.entrar');
 
-  <!-- Ordem importa: configuração, dados, núcleo, player, telas, app.
-       A área do curador (js/admin.js, js/editor-*.js) só é carregada quando alguém abre #admin. -->
-  <script src="js/config.js"></script>
-  <script src="data/acervo.js"></script>
-  <script src="js/core.js"></script>
-  <script src="js/player.js"></script>
-  <script src="js/views.js"></script>
-  <script src="js/app.js"></script>
+  $('f').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    $('b').disabled = true; dizer('');
+    try {
+      let j;
+      try { j = await (await fetch('/cadeado.json', { cache: 'no-cache' })).json(); }
+      catch (e) { throw new Error(T('Sem conexão. Tente de novo.', 'No connection. Try again.')); }
+      const te = new TextEncoder(), s = crypto.subtle;
+      const base = await s.importKey('raw', te.encode($('senha').value.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+      const daSenha = await s.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(j.sal), iterations: j.voltas }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      let mestra;
+      try { mestra = await s.decrypt({ name: 'AES-GCM', iv: bytes(j.iv) }, daSenha, bytes(j.chave)); }
+      catch (e) { $('senha').select(); throw new Error(T('Senha errada.', 'Wrong password.')); }
+      const m = await s.importKey('raw', mestra, 'HKDF', false, ['deriveKey']);
+      const de = (info, alg, usos) => s.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(), info: te.encode(info) }, m, alg, false, usos);
+      const chave = {
+        aes: await de('ambario arquivos', { name: 'AES-GCM', length: 256 }, ['encrypt', 'decrypt']),
+        nomes: await de('ambario nomes', { name: 'HMAC', hash: 'SHA-256', length: 256 }, ['sign']),
+        id: j.id, versao: j.versao, ate: $('lembrar').checked ? 0 : Date.now() + 12 * 3600e3      // sem "lembrar": vale 12 horas
+      };
+      await gaveta('readwrite', (g) => g.put(chave, 'atual'));
+      sessionStorage.setItem('amb.entrar', 1);
+      await entrar();
+    } catch (e) { dizer(e.message || String(e)); $('b').disabled = false; }
+  });
+})();
+</script>
 </body>
 </html>

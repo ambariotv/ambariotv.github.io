@@ -1,6 +1,6 @@
 # Ambário — acervo de videoclipes
 
-Acervo público de videoclipes e apresentações musicais gravados em fita, brasileiros e gringos. A prioridade é a **preservação**: cada vídeo diz de onde veio, quem guardou a fita, quem digitalizou e quais são as fontes.
+Acervo de videoclipes e apresentações musicais gravados em fita, brasileiros e gringos. A prioridade é a **preservação**: cada vídeo diz de onde veio, quem guardou a fita, quem digitalizou e quais são as fontes.
 
 Endereço: **https://ambariotv.github.io**
 
@@ -13,6 +13,16 @@ Endereço: **https://ambariotv.github.io**
 - **Área do curador** (`#admin`): inclui, edita e apaga vídeos, artistas e acervos, com capa enviada por imagem, e publica direto no GitHub.
 
 Nenhum vídeo fica no YouTube: os arquivos são seus, enviados para o Internet Archive.
+
+## Site trancado
+
+O site pede uma senha. O GitHub Pages não tem isso pronto, então o conteúdo fica **cifrado** no repositório (pasta `cofre/`, AES-256) e o navegador abre com a senha.
+
+- **Trocar a senha:** no site, `#admin` → **Publicar e conexão** → **Senha do site**.
+- **Sair:** link **Trancar**, no rodapé.
+- **Editar pela área do curador** continua igual: o que ela grava já vai cifrado.
+- **Mexer nos arquivos do site** (HTML, CSS, JS): `python ferramentas/trancar_site.py abrir <repositório> <pasta nova>`, edite, e `python ferramentas/trancar_site.py trancar <pasta> <repositório>`. Não suba arquivos abertos.
+- Os vídeos no Internet Archive não passam por esta senha.
 
 ---
 

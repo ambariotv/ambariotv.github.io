@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Ambário</title>
+  <meta name="theme-color" content="#2f77d0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='13' width='60' height='42' rx='9' fill='%23c9d6e6' stroke='%237b8ea8' stroke-width='2'/%3E%3Crect x='7' y='18' width='40' height='32' rx='7' fill='%231f7fe0'/%3E%3Ccircle cx='54.5' cy='26' r='3.4' fill='%23e04848'/%3E%3C/svg%3E">
+  <style>
+    :root { color-scheme: light dark; --fundo: linear-gradient(#e6f1ff, #fff 60%); --caixa: #fff; --texto: #333; --borda: #b8cde9; --azul: #1b3f73; --erro: #b3261e; }
+    @media (prefers-color-scheme: dark) { :root { --fundo: linear-gradient(#16263c, #0e1520 60%); --caixa: #18222f; --texto: #dbe3ec; --borda: #34495f; --azul: #9cc6ff; --erro: #ff9a90; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; font: 15px/1.5 Arial, Helvetica, sans-serif; color: var(--texto); background: var(--fundo) no-repeat; }
+    main { width: min(340px, 100%); text-align: center; }
+    svg { width: 84px; }
+    h1 { margin: 8px 0 18px; font-size: 26px; color: #e8901a; }
+    form { background: var(--caixa); border: 1px solid var(--borda); border-radius: 8px; padding: 18px; text-align: left; }
+    label { display: block; font-weight: bold; color: var(--azul); }
+    input[type=password] { width: 100%; margin: 6px 0 12px; padding: 10px; font-size: 16px; border: 1px solid var(--borda); border-radius: 5px; background: transparent; color: inherit; }
+    .lembrar { font-weight: normal; color: inherit; font-size: 14px; }
+    button { width: 100%; margin-top: 14px; padding: 11px; font: bold 15px Arial, sans-serif; color: #fff; background: linear-gradient(#5fa3ee, #2f77d0); border: 1px solid #245ea8; border-radius: 5px; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    :focus-visible { outline: 3px solid #f0a000; outline-offset: 1px; }
+    #msg { min-height: 1.5em; margin: 10px 0 0; color: var(--erro); }
+  </style>
+</head>
+<body>
+  <main>
+    <svg viewBox="0 0 64 56" aria-hidden="true"><path d="M22 9 14 1M42 9l8-8" stroke="#6b7c93" stroke-width="2.4" stroke-linecap="round"/><rect x="2" y="9" width="60" height="42" rx="9" fill="#c9d6e6" stroke="#7b8ea8" stroke-width="1.4"/><rect x="7" y="14" width="40" height="32" rx="7" fill="#1f7fe0"/><circle cx="54.5" cy="21" r="3.2" fill="#e04848"/><circle cx="54.5" cy="31" r="3.2" fill="#8fa3bd"/><rect x="20" y="28" width="14" height="11" rx="2" fill="#fff"/><path d="M23 28v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2"/></svg>
+    <h1>Ambário</h1>
+    <form id="f">
+      <label for="senha" id="r-senha">Senha</label>
+      <input type="password" id="senha" autocomplete="current-password" required autofocus>
+      <label class="lembrar"><input type="checkbox" id="lembrar" checked> <span id="r-lembrar">Lembrar neste navegador</span></label>
+      <button id="b">Entrar</button>
+      <p id="msg" role="alert"></p>
+    </form>
+    <noscript>Ligue o JavaScript para entrar. / Turn on JavaScript to enter.</noscript>
+  </main>
+<script>
+'use strict';
+(async () => {
+  const pt = /^pt/i.test(navigator.language || 'pt'), T = (a, b) => (pt ? a : b), $ = (i) => document.getElementById(i);
+  if (!pt) {
+    document.documentElement.lang = 'en';
+    $('r-senha').textContent = 'Password'; $('r-lembrar').textContent = 'Remember in this browser'; $('b').textContent = 'Enter';
+  }
+  const dizer = (t) => { $('msg').textContent = t; };
+  if (!window.isSecureContext || !navigator.serviceWorker || !window.indexedDB) {
+    $('b').disabled = true;
+    dizer(T('Este navegador não consegue abrir o site trancado (janela privada ou navegador antigo). Tente numa janela normal.', 'This browser cannot open the locked site (private window or old browser). Try a normal window.'));
+    return;
+  }
+  const banco = () => new Promise((ok, falha) => {
+    const p = indexedDB.open('ambario-cofre', 1);
+    p.onupgradeneeded = () => p.result.createObjectStore('chaves');
+    p.onsuccess = () => ok(p.result); p.onerror = () => falha(p.error);
+  });
+  const gaveta = async (modo, fazer) => {
+    const b = await banco();
+    return new Promise((ok, falha) => { const t = b.transaction('chaves', modo), p = fazer(t.objectStore('chaves')); t.oncomplete = () => { b.close(); ok(p.result); }; t.onerror = () => falha(t.error); });
+  };
+  // o sw.js é quem abre os arquivos: liga e recarrega o mesmo endereço (o #v-... continua)
+  const entrar = async () => {
+    await navigator.serviceWorker.register('/sw.js');
+    await navigator.serviceWorker.ready;
+    location.reload();
+  };
+  const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+
+  const tentativas = Number(sessionStorage.getItem('amb.entrar') || 0);
+  try {
+    const c = await gaveta('readonly', (g) => g.get('atual'));
+    if (c && !(c.ate && Date.now() > c.ate) && tentativas < 2) {       // já entrou antes; o Ctrl+F5 passa por cima do sw.js
+      sessionStorage.setItem('amb.entrar', tentativas + 1);
+      return await entrar();
+    }
+  } catch (e) { /* pede a senha */ }
+  sessionStorage.removeItem('amb.entrar');
+
+  $('f').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    $('b').disabled = true; dizer('');
+    try {
+      let j;
+      try { j = await (await fetch('/cadeado.json', { cache: 'no-cache' })).json(); }
+      catch (e) { throw new Error(T('Sem conexão. Tente de novo.', 'No connection. Try again.')); }
+      const te = new TextEncoder(), s = crypto.subtle;
+      const base = await s.importKey('raw', te.encode($('senha').value.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+      const daSenha = await s.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(j.sal), iterations: j.voltas }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      let mestra;
+      try { mestra = await s.decrypt({ name: 'AES-GCM', iv: bytes(j.iv) }, daSenha, bytes(j.chave)); }
+      catch (e) { $('senha').select(); throw new Error(T('Senha errada.', 'Wrong password.')); }
+      const m = await s.importKey('raw', mestra, 'HKDF', false, ['deriveKey']);
+      const de = (info, alg, usos) => s.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(), info: te.encode(info) }, m, alg, false, usos);
+      const chave = {
+        aes: await de('ambario arquivos', { name: 'AES-GCM', length: 256 }, ['encrypt', 'decrypt']),
+        nomes: await de('ambario nomes', { name: 'HMAC', hash: 'SHA-256', length: 256 }, ['sign']),
+        id: j.id, versao: j.versao, ate: $('lembrar').checked ? 0 : Date.now() + 12 * 3600e3      // sem "lembrar": vale 12 horas
+      };
+      await gaveta('readwrite', (g) => g.put(chave, 'atual'));
+      sessionStorage.setItem('amb.entrar', 1);
+      await entrar();
+    } catch (e) { dizer(e.message || String(e)); $('b').disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>
